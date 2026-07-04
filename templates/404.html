@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Short URL Not Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <h1>Short URL not found</h1>
+        <p class="empty">This code is not saved in your local storage file.</p>
+        <a class="back" href="{{ url_for('index') }}">Create a new short URL</a>
+      </section>
+    </main>
+  </body>
+</html>

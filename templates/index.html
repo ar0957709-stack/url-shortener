@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <h1>Local URL Shortener</h1>
+        <form method="post" class="form">
+          <label for="url">Long URL</label>
+          <input id="url" name="url" type="url" placeholder="https://example.com/very/long/link" required>
+
+          <label for="custom_code">Custom code</label>
+          <input id="custom_code" name="custom_code" type="text" placeholder="optional" maxlength="32">
+
+          <button type="submit">Shorten URL</button>
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="messages">
+              {% for message in messages %}
+                <p>{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% if short_url %}
+          <div class="result">
+            <span>Your short URL</span>
+            <a href="{{ short_url }}" target="_blank" rel="noreferrer">{{ short_url }}</a>
+          </div>
+        {% endif %}
+      </section>
+
+      <section class="panel">
+        <h2>Saved Links</h2>
+        {% if urls %}
+          <ul class="links">
+            {% for code, original_url in urls.items() %}
+              <li>
+                <a class="short" href="{{ url_for('redirect_short_url', code=code) }}" target="_blank" rel="noreferrer">/{{ code }}</a>
+                <span>{{ original_url }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty">No links saved yet.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
